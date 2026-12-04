@@ -120,15 +120,14 @@ sequenceDiagram
 
 ### Requirements
 
-- Node.js 26 (declared by `app/package.json`)
+- Node.js 26 (declared by `package.json`)
 - Python 3.14 for the ECHO function and Python unit tests
 
 ### Browser experience and MANIFEST
 
 ```bash
 npm ci
-cp .env.example .env
-npm run server
+MANIFEST_PROVIDER=mock npm run server
 ```
 
 In another terminal:
@@ -180,7 +179,7 @@ npm ci
 npm run typecheck
 npm test
 npm run build
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 ```
 
 The workflow runs those commands on pushes and pull requests to `main`. Vercel configuration is included in `vercel.json`; deployments require the project’s own Vercel settings and server-side variables. This repository does not change or claim ownership of the existing deployment. A live demo link is omitted until the active deployment URL can be independently verified.
