@@ -1,0 +1,33 @@
+export type EchoResponse = { type: string; data: any; endOfTurn?: boolean; mimeType?: string };
+export class EchoVoiceClient {
+  constructor(token: string, adapter: { invoke(name: string, args?: Record<string, unknown>): Promise<unknown> | unknown; getOperationalContext?(): unknown }, model?: string);
+  connected: boolean;
+  visitorInputActive: boolean;
+  visitorTurnSettledAt: number | null;
+  visitorTurnRecent(windowMs?: number): boolean;
+  onOpen: () => void;
+  onClose: (event?: { reason?: string; code?: number | null }) => void;
+  onError: (message: string) => void;
+  onReceiveResponse: (response: EchoResponse) => void;
+  onVoiceState: (state: string) => void;
+  onVisitorInput: () => void;
+  authorizeTool: (name: string) => boolean | string;
+  onToolsSettled: () => void;
+  onToolResult?: (name: string, response: { result?: unknown; error?: string; reason?: string }) => void;
+  onVoiceLevel: (level: number) => void;
+  initPlayback(): Promise<void>;
+  resumePlayback(): Promise<void>;
+  playbackBlocked(): boolean;
+  clearPlayback(): void;
+  onMicrophoneLevel: (level: number) => void;
+  onMicrophoneChange: (active: boolean) => void;
+  setToken(token: string): void;
+  connect(): void;
+  sendText(text: string, visitor?: boolean): boolean;
+  sendVisitorText(text: string): boolean;
+  playAudio(base64: string): boolean;
+  interruptAudio(notifyProvider?: boolean): void;
+  startMicrophone(): Promise<void>;
+  stopMicrophone(notify?: boolean): void;
+  disconnect(notify?: boolean, reason?: string, code?: number | null): void;
+}

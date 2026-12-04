@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.npmrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+node_modules
+dist
+.vercel
+__pycache__
+*.py[cod]

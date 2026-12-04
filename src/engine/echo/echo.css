@@ -1,0 +1,297 @@
+.echo-console {
+  --echo-dock-bottom: calc(var(--edge) + 52px);
+  position: fixed;
+  z-index: 14;
+  right: var(--edge);
+  bottom: var(--echo-dock-bottom);
+  display: flex;
+  flex-direction: column;
+  width: min(320px, calc(100vw - 16px));
+  max-height: min(480px, calc(100dvh - var(--echo-dock-bottom) - 8px));
+  overflow: hidden;
+  border: 1px solid #756984;
+  border-left: 2px solid var(--anomaly-dim);
+  border-radius: 2px;
+  background: linear-gradient(145deg, #20192bea, #0e0c15f5 60%);
+  color: var(--ivory);
+  font: .78rem/1.45 var(--body);
+  box-shadow: 0 8px 24px #03020766;
+}
+.stage:is([data-phase="observation"], [data-phase="approach"]) .echo-console {
+  --echo-dock-bottom: clamp(138px, 18dvh, 186px);
+}
+.stage[data-phase="nexus"]:not(:has(.experiment)) .echo-console:not([data-positioned="true"]) {
+  --echo-dock-top: clamp(136px, 15vh, 156px);
+  top: var(--echo-dock-top);
+  bottom: auto;
+  max-height: min(480px, calc(100dvh - var(--echo-dock-top) - 8px));
+}
+.echo-console[data-positioned="true"] {
+  right: auto;
+  bottom: auto;
+  max-height: min(480px, calc(100dvh - 16px));
+}
+.echo-console[data-expanded="false"] { width: max-content; max-width: min(360px, calc(100vw - 16px)); }
+.echo-console[hidden] { display: none; }
+.echo-console .echo-voice-control { min-height: 36px; padding-inline: 7px; }
+.echo-console-heading { flex-wrap: wrap; }
+.echo-console > .echo-offer, .echo-console > .echo-notice { padding: 6px 9px; margin: 0; max-width: 28ch; }
+.echo-console > .echo-offer p { margin: 0 0 3px; }
+.echo-console-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  padding: 0 5px 0 0;
+}
+.echo-console[data-expanded="true"] .echo-console-heading { border-bottom: 1px solid var(--hairline); }
+.echo-grip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 39px;
+  flex: 1 1 auto;
+  padding: 0 7px 0 9px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.echo-grip:active { cursor: grabbing; }
+.echo-grip:hover, .echo-window-button:hover:not(:disabled) { background: rgba(196, 183, 232, .10); }
+.echo-grip-mark {
+  width: 8px;
+  height: 12px;
+  flex: none;
+  opacity: .72;
+  background: radial-gradient(circle, var(--anomaly) 1px, transparent 1.2px) 0 0 / 4px 4px;
+}
+.echo-wordmark { color: #f7f0ff; font: 600 1.1rem/1 var(--display); letter-spacing: .15em; }
+.echo-state {
+  flex: none;
+  color: var(--anomaly);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  font: 400 .61rem/1 var(--mono);
+}
+/* Concise capability line: replaces generic "talk" messaging with what ECHO does. */
+.echo-capability {
+  flex-basis: 100%;
+  min-width: 0;
+  padding: 2px 9px 5px;
+  color: #ddd1ed;
+  font: 400 10px/1.35 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.echo-console[data-expanded="true"] .echo-capability { border-bottom: 1px solid var(--hairline); }
+.echo-window-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--anomaly);
+  font: 400 .99rem/1 var(--mono);
+}
+.echo-window-button:disabled { opacity: .4; cursor: default; }
+.echo-toggle span { position: relative; width: 10px; height: 1px; background: currentColor; }
+.echo-toggle[aria-expanded="false"] span::after {
+  position: absolute;
+  inset: 0;
+  rotate: 90deg;
+  background: currentColor;
+  content: "";
+}
+.echo-console :focus-visible { outline-offset: -2px; }
+
+.echo-core {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  transition: transform 200ms ease, filter 200ms ease;
+}
+.echo-core-glass, .echo-core-pearl, .echo-core-orbit { position: absolute; border-radius: 50%; }
+.echo-core-glass {
+  inset: 2px 1px;
+  border: 1px solid rgba(196, 183, 232, .65);
+  transform: rotate(-26deg) scaleX(.8);
+}
+.echo-core-glass::after {
+  position: absolute;
+  inset: 1px -2px;
+  border: 1px solid rgba(196, 183, 232, .37);
+  border-radius: 50%;
+  transform: rotate(58deg) scaleY(.72);
+  content: "";
+}
+/* A restrained orbit: a thin ring carries two small reflective motes around the pearl. */
+.echo-core-orbit {
+  inset: -1px;
+  border: 1px solid rgba(196, 183, 232, .16);
+  animation: echo-orbit 9s linear infinite;
+}
+.echo-core-orbit::before,
+.echo-core-orbit::after {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  translate: -50% 0;
+  border-radius: 50%;
+  content: "";
+}
+.echo-core-orbit::before {
+  background: radial-gradient(circle at 35% 30%, #fff, #e6d6ff 55%, rgba(196, 183, 232, 0));
+  box-shadow: 0 0 5px rgba(220, 200, 255, .8);
+}
+.echo-core-orbit::after {
+  top: auto;
+  bottom: -1px;
+  width: 1.5px;
+  height: 1.5px;
+  background: rgba(216, 199, 235, .5);
+}
+.echo-core-pearl {
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 32% 28%, #fff 0 8%, #f1e7ff 24%, #cbb3ee 58%, #88709f 100%);
+  box-shadow: 0 0 8px #c4b7e879, inset -1px -1px 2px rgba(60, 40, 90, .4);
+}
+/* Idle — the pearl drifts gently inside its orbit. */
+.echo-core[data-state="idle"] .echo-core-pearl { animation: echo-pearl-drift 5.5s ease-in-out infinite; }
+/* Listening — attention opens outward: a soft pulse and a slowed orbit. */
+.echo-core[data-state="listening"] { transform: scale(1.12); }
+.echo-core[data-state="listening"]::before {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgba(215, 196, 255, .55);
+  border-radius: 50%;
+  animation: echo-listen 2.4s ease-out infinite;
+  content: "";
+}
+.echo-core[data-state="listening"] .echo-core-orbit { animation-duration: 14s; }
+/* Thinking — the pearl dims and the optics work at a studied pace. */
+.echo-core[data-state="thinking"] { filter: brightness(.82); }
+.echo-core[data-state="thinking"] .echo-core-glass { animation: echo-orbit 3.2s linear infinite; }
+.echo-core[data-state="thinking"] .echo-core-orbit { animation-duration: 5.5s; }
+/* Speaking — engaged: bright core, faster orbit. */
+.echo-core[data-state="speaking"] { transform: scale(1.12); filter: brightness(1.30); }
+.echo-core[data-state="speaking"] .echo-core-glass { animation: echo-orbit 6s linear infinite; }
+.echo-core[data-state="speaking"] .echo-core-orbit { animation-duration: 3.4s; box-shadow: 0 0 8px rgba(196, 183, 232, .35); }
+
+@keyframes echo-orbit { to { rotate: 1turn; } }
+@keyframes echo-pearl-drift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  33% { transform: translateX(.5px) translateY(-.5px); }
+  66% { transform: translateX(-.5px) translateY(.3px); }
+}
+@keyframes echo-listen {
+  0% { transform: scale(1); opacity: .7; }
+  80%, 100% { transform: scale(1.5); opacity: 0; }
+}
+
+.echo-body {
+  min-height: 0;
+  display: grid;
+  gap: 9px;
+  padding: 10px 11px 11px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.echo-body[hidden] { display: none; }
+.echo-body > .nexus-button { justify-self: start; }
+.echo-body .nexus-button { padding-inline: 8px; }
+.echo-body .nexus-button[aria-pressed="true"] { border-color: #baa9d6; background: #2a2039; }
+.echo-body .echo-primary:not(:disabled) {
+  background: var(--anomaly);
+  border-color: var(--anomaly);
+  color: #171222;
+}
+.echo-body .echo-primary:is(:hover, :focus-visible):not(:disabled) { background: #dfd3f3; border-color: #dfd3f3; }
+.echo-body .echo-primary:focus-visible { outline-color: #2a2039; }
+.echo-invitation p { margin: 0 0 9px; font: 500 .98rem/1.3 var(--display); }
+.echo-invitation small { display: block; margin-top: 8px; color: #c8bfd4; font: .69rem/1.44 var(--body); }
+.echo-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.echo-compose { min-width: 0; display: flex; gap: 6px; }
+.echo-compose input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 8px;
+  font: inherit;
+  color: var(--ivory);
+  background: #100e17;
+  border: 1px solid #756984;
+  border-radius: 2px;
+}
+.echo-compose input::placeholder { color: #bcb3c6; }
+.echo-mic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font: .63rem/1.2 var(--mono);
+  color: var(--anomaly);
+  text-transform: uppercase;
+}
+.echo-mic meter { width: 76px; height: 8px; accent-color: var(--anomaly); }
+.echo-error, .echo-caption, .echo-offer p { margin: 0; overflow-wrap: anywhere; }
+.echo-error { color: #efc6cd; }
+.echo-caption { color: #ded6e7; }
+.echo-caption-inline {
+  margin: 0;
+  padding: 5px 9px 6px;
+  max-height: 4.2em;
+  overflow: hidden;
+  border-top: 1px solid var(--hairline);
+  font-size: .72rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.echo-audio { color: #e6dcf4; }
+.echo-offer {
+  padding: 7px;
+  border-left: 1px solid var(--anomaly);
+  background: #1b1526;
+}
+.echo-offer .echo-row, .echo-settings .echo-row { margin-top: 6px; }
+.echo-settings, .echo-transcript { border-top: 1px solid var(--hairline); padding-top: 6px; }
+.echo-settings summary, .echo-transcript summary { cursor: pointer; color: #c7bbd4; font: .66rem/1.4 var(--mono); }
+.echo-transcript ol { max-height: 112px; overflow: auto; margin: 6px 0 0; padding-left: 18px; }
+.echo-transcript li { padding: 2px 0; overflow-wrap: anywhere; }
+.echo-transcript li b { color: var(--anomaly); font: .63rem var(--mono); }
+
+@media (max-width: 900px) {
+  .stage[data-phase="nexus"]:not(:has(.experiment)) .echo-console:not([data-positioned="true"]) { --echo-dock-top: 124px; }
+}
+@media (max-width: 640px), (max-aspect-ratio: 41 / 50) {
+  .echo-console { right: 12px; }
+  .echo-console:not([data-positioned="true"]),
+  .stage[data-phase="nexus"]:not(:has(.experiment)) .echo-console:not([data-positioned="true"]) {
+    --echo-dock-top: 108px;
+    top: var(--echo-dock-top);
+    bottom: auto;
+    max-height: min(420px, calc(100dvh - var(--echo-dock-top) - 8px));
+  }
+  .stage:is([data-phase="observation"], [data-phase="approach"]) .echo-console:not([data-positioned="true"]) {
+    --echo-dock-top: clamp(65px, 10dvh, 91px);
+  }
+  /* In a gateway the equation plaque and its readout own the upper band, and the
+     experiment sheet owns the bottom. Dock ECHO between them, above the sheet. */
+  .stage:has(.experiment) .echo-console:not([data-positioned="true"]) {
+    top: auto;
+    bottom: calc(54dvh + 20px);
+    max-height: min(380px, calc(46dvh - 80px));
+  }
+  .echo-console[data-positioned="true"] { right: auto; }
+  .echo-grip, .echo-body .nexus-button { min-height: 44px; }
+  .echo-window-button { width: 44px; height: 44px; }
+  .echo-compose input { font-size: 1rem; }
+}
