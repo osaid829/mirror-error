@@ -45,18 +45,18 @@ These are genuine application captures from the local visual review on December 
 
 ```mermaid
 flowchart LR
-  Visitor[Visitor]
-  App[React experience\nThree.js scenes]
-  Echo[ECHO interface\nvoice and tool adapter]
-  EchoToken[/api/echo/token\nVercel function]
-  Gemini[Gemini Live]
-  Manifest[MANIFEST UI]
-  Offline[Deterministic translator]
-  Api[/api/manifest/generate]
-  Server[Manifest server\nmock or Gemini provider]
-  Guard[Schema and math validation\nrequest budgets]
-  Scene[Validated specification\nThree.js geometry]
-  Redis[(Upstash Redis\nshared budgets)]
+  Visitor["Visitor"]
+  App["React experience<br/>Three.js scenes"]
+  Echo["ECHO interface<br/>voice and tool adapter"]
+  EchoToken["/api/echo/token<br/>Vercel function"]
+  Gemini["Gemini Live"]
+  Manifest["MANIFEST UI"]
+  Offline["Deterministic translator"]
+  Api["/api/manifest/generate"]
+  Server["Manifest server<br/>mock or Gemini provider"]
+  Guard["Schema and math validation<br/>request budgets"]
+  Scene["Validated specification<br/>Three.js geometry"]
+  Redis["Upstash Redis<br/>shared budgets"]
 
   Visitor --> App
   App --> Echo
@@ -73,7 +73,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   participant V as Visitor
-  participant UI as MIRROR / ERROR
+  participant UI as Browser app
   participant E as ECHO token function
   participant G as Gemini Live
   participant M as MANIFEST API
