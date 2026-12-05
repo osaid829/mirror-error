@@ -10,6 +10,7 @@ import { installCinematicInterior } from "./engine/immersion/cinematic";
 import { useCallback, useEffect, useMemo, useRef, useState, type TouchEvent, type MouseEvent, type PointerEvent } from "react";
 import { HeroScene, type HeroMetrics, type ExperimentStatus } from "./engine/HeroScene";
 import { HeroTitle } from "./HeroTitle";
+import { Analytics } from "@vercel/analytics/react";
 
 import { smooth, type JourneyFrame, type JourneyPhase } from "./engine/BreachJourney";
 import { BreachAudio, type SoundScene } from "./engine/BreachAudio";
@@ -922,6 +923,7 @@ function Experience({ session }: { session: ObserverSession }) {
           control. Escape returns to observation.
         </p>
       </div>
+      <Analytics />
     </div>
   );
 }
